@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'warehouses')}">
+
+<body>
+
+<form th:object="${warehouse}" th:action="@{/warehouses}" method="get" class="form-horizontal" id="search-warehouse-form">
+  <div class="form-group">
+      <div class="control-group" id="lastNameGroup">
+        <label>warehouse name:</label>
+        <div class="col-sm-10">
+          <input class="form-control" th:field="*{name}" size="30" maxlength="80" />
+          <span class="help-inline">
+            <div th:if="${#fields.hasAnyErrors()}">
+              <p th:each="err : ${#fields.allErrors()}" th:text="${err}">Error</p>
+            </div>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="col-sm-offset-2 col-sm-10">
+        <button type="submit" class="btn btn-primary">FIND</button>
+      </div>
+    </div>
+
+    <br />
+    <label>or:</label>
+    <br />
+    <a class="btn btn-primary" th:href="@{/warehouses/new}">BUILD NEW WAREHOUSE</a>
+
+  </form>
+
+</body>
+
+</html>
